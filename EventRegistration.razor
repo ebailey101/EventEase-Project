@@ -1,0 +1,68 @@
+@page "/events/{EventId:int}/register"
+@inject EventSession Session
+
+@if (selectedEvent is not null)
+{
+    <PageTitle>Register for @selectedEvent.Name | EventEase</PageTitle>
+
+    <h1>Register for @selectedEvent.Name</h1>
+    @if (!loaded)
+    {
+        <p>Loading registration...</p>
+    }
+    else if (registration is not null)
+    {
+        <p role="status">You're registered, @registration.Name.</p>
+    }
+    else
+    {
+        <p>This registration is saved only for this browser tab.</p>
+        <EditForm Model="form" OnValidSubmit="RegisterAsync">
+            <DataAnnotationsValidator />
+
+            <label>
+                Name
+                <InputText autocomplete="name" @bind-Value="form.Name" />
+            </label>
+            <label>
+                Email
+                <InputText type="email" autocomplete="email" @bind-Value="form.Email" />
+            </label>
+            <button type="submit">Register</button>
+            <ValidationSummary />
+        </EditForm>
+    }
+
+    <a href="@($"events/{selectedEvent.Id}")">Back to event details</a>
+}
+else
+{
+    <NotFound Message="This event does not exist." />
+}
+
+@code {
+    [Parameter]
+    public int EventId { get; set; }
+
+    private EventInfo? selectedEvent;
+    private EventRegistrationInfo form = new();
+    private EventRegistrationInfo? registration;
+    private bool loaded;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        loaded = false;
+        form = new();
+        selectedEvent = EventCatalog.Find(EventId);
+        registration = selectedEvent is null ? null : await Session.GetRegistrationAsync(EventId);
+        loaded = true;
+    }
+
+    private async Task RegisterAsync()
+    {
+        form.Name = form.Name.Trim();
+        form.Email = form.Email.Trim();
+        await Session.SaveRegistrationAsync(EventId, form);
+        registration = form;
+    }
+}
