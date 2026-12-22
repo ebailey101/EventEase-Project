@@ -1,0 +1,33 @@
+﻿@page "/"
+
+@page "/events"
+
+<PageTitle>Events | EventEase</PageTitle>
+
+<h1>Browse events</h1>
+<p>Explore upcoming corporate and social events.</p>
+
+<div class="event-list">
+    @for (var index = firstEvent; index < endOfPage; index++)
+    {
+        var item = EventCatalog.Events[index];
+        <EventCard @key="item.Id" Event="item" />
+    }
+</div>
+
+@if (EventCatalog.Events.Count > PageSize)
+{
+    <div class="actions">
+        <button type="button" disabled="@(firstEvent == 0)"
+                @onclick="() => firstEvent -= PageSize">Previous</button>
+        <span>Showing @(firstEvent + 1)-@endOfPage of @EventCatalog.Events.Count</span>
+        <button type="button" disabled="@(endOfPage == EventCatalog.Events.Count)"
+                @onclick="() => firstEvent += PageSize">Next</button>
+    </div>
+}
+
+@code {
+    private const int PageSize = 12;
+    private int firstEvent;
+    private int endOfPage => Math.Min(firstEvent + PageSize, EventCatalog.Events.Count);
+}

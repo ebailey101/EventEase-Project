@@ -1,0 +1,186 @@
+body {
+    max-width: 64rem;
+    margin: auto;
+    padding: 1rem;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    color: #18304a;
+    background: #eef5fa;
+}
+
+header {
+    padding: 1.25rem 1.5rem;
+    border-radius: 1rem;
+    background:
+        radial-gradient(circle at 90% 80%, #ffffff21 0 2.5rem, transparent 2.5rem),
+        radial-gradient(circle at 96% 20%, #ffffff27 0 3.5rem, transparent 3.5rem),
+        linear-gradient(115deg, #214f85, #12696a);
+    box-shadow: 0 4px 12px #18304a26;
+}
+
+header a {
+    color: white;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+main {
+    padding-block: 1rem 2rem;
+}
+
+h1,
+h2 {
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+a {
+    color: #175b9e;
+}
+
+.event-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+}
+
+.event-card {
+    display: flex;
+    flex-direction: column;
+    border-top: 4px solid #268985;
+}
+
+.event-card,
+main dl,
+form {
+    padding: 1.25rem;
+    border-radius: 0.85rem;
+    background: white;
+    box-shadow: 0 3px 12px #18304a14;
+}
+
+.event-card h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+input,
+button {
+    font: inherit;
+}
+
+input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 24rem;
+    margin-top: 0.25rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid #8195aa;
+    border-radius: 0.45rem;
+    background: #f8fbff;
+    color: inherit;
+}
+
+form,
+.actions {
+    margin-block: 1rem;
+}
+
+main dl,
+form {
+    max-width: 28rem;
+}
+
+main dt {
+    font-weight: 700;
+}
+
+main dd {
+    margin: 0 0 0.5rem;
+}
+
+main [role="status"] {
+    width: fit-content;
+    padding: 0.4rem 0.85rem;
+    border-radius: 1rem;
+    color: #105453;
+    background: #d9efeb;
+}
+
+.event-card > a,
+.register-link,
+main button {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    background: #214f85;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.event-card > a {
+    align-self: start;
+    margin-top: auto;
+}
+
+.register-link {
+    margin-right: 0.5rem;
+}
+
+.event-card > a:hover,
+.register-link:hover,
+main button:enabled:hover {
+    background: #173a64;
+}
+
+main button:enabled {
+    cursor: pointer;
+}
+
+main button:disabled {
+    background: #e1e9f1;
+    color: #52657b;
+}
+
+:is(a, button, input):focus-visible {
+    outline: 2px solid #175b9e;
+    outline-offset: 2px;
+}
+
+header a:focus-visible {
+    outline-color: white;
+}
+
+.validation-message,
+.validation-errors {
+    color: #a40000;
+}
+
+.invalid {
+    outline: 1px solid #a40000;
+}
+
+#blazor-error-ui {
+    display: none;
+    position: fixed;
+    inset: auto 0 0;
+    padding: 0.75rem 1rem;
+    background: lightyellow;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+}

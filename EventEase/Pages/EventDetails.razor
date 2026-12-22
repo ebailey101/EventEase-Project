@@ -1,0 +1,67 @@
+@page "/events/{EventId:int}"
+@inject EventSession Session
+
+@if (selectedEvent is not null)
+{
+    <PageTitle>@selectedEvent.Name | EventEase</PageTitle>
+
+    <h1>@selectedEvent.Name</h1>
+    <p>@selectedEvent.Description</p>
+    <dl>
+        <dt>Date</dt>
+        <dd><time datetime="@selectedEvent.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)">@selectedEvent.Date.ToString("D")</time></dd>
+        <dt>Location</dt>
+        <dd>@selectedEvent.Location</dd>
+    </dl>
+
+    <h2>Attendance tracker</h2>
+    @if (!loaded)
+    {
+        <p>Loading attendance...</p>
+    }
+    else if (registration is null)
+    {
+        <p>Status: Not registered</p>
+        <a class="register-link" href="@($"events/{selectedEvent.Id}/register")">Register</a>
+    }
+    else
+    {
+        <p role="status">Status: @(registration.Attended ? "Attended" : "Registered (not checked in)")</p>
+        @if (!registration.Attended)
+        {
+            <button type="button" @onclick="MarkAttendedAsync">Mark as attended</button>
+        }
+    }
+
+    <a href="events">Back to events</a>
+}
+else
+{
+    <NotFound Message="This event does not exist." />
+}
+
+@code {
+    [Parameter]
+    public int EventId { get; set; }
+
+    private EventInfo? selectedEvent;
+    private EventRegistrationInfo? registration;
+    private bool loaded;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        loaded = false;
+        selectedEvent = EventCatalog.Find(EventId);
+        registration = selectedEvent is null ? null : await Session.GetRegistrationAsync(EventId);
+        loaded = true;
+    }
+
+    private async Task MarkAttendedAsync()
+    {
+        if (registration is not null)
+        {
+            registration.Attended = true;
+            await Session.SaveRegistrationAsync(EventId, registration);
+        }
+    }
+}

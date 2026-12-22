@@ -1,0 +1,70 @@
+<article class="event-card">
+    <h2>@Event.Name</h2>
+    <label>
+        Event name
+        <input type="text" @bind:get="Event.Name" @bind:set="SetName" />
+    </label>
+    @if (invalidName)
+    {
+        <p class="validation-message" role="alert">Enter an event name.</p>
+    }
+    <label>
+        Date
+        <input type="date" @bind:get="(DateOnly?)Event.Date" @bind:set="SetDate" />
+    </label>
+    @if (invalidDate)
+    {
+        <p class="validation-message" role="alert">Enter a valid date.</p>
+    }
+    <label>
+        Location
+        <input type="text" @bind:get="Event.Location" @bind:set="SetLocation" />
+    </label>
+    @if (invalidLocation)
+    {
+        <p class="validation-message" role="alert">Enter a location.</p>
+    }
+    <a href="@($"events/{Event.Id}")" aria-label="@($"View details for {Event.Name}")">View details</a>
+</article>
+
+@code {
+    [Parameter, EditorRequired]
+    public EventInfo Event { get; set; } = default!;
+
+    private bool invalidName;
+    private bool invalidDate;
+    private bool invalidLocation;
+
+    private void SetName(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            invalidName = true;
+            return;
+        }
+
+        invalidName = false;
+        Event.Name = value.Trim();
+    }
+
+    private void SetDate(DateOnly? value)
+    {
+        invalidDate = !value.HasValue;
+        if (value is DateOnly date)
+        {
+            Event.Date = date;
+        }
+    }
+
+    private void SetLocation(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            invalidLocation = true;
+            return;
+        }
+
+        invalidLocation = false;
+        Event.Location = value.Trim();
+    }
+}
